@@ -1,0 +1,330 @@
+// ============================================
+// ПЕРЕМЕННЫЕ
+// ============================================
+
+// Цветовая палитра
+$primary-color: #3498db;         // Основной цвет (синий)
+$secondary-color: #2ecc71;       // Вторичный цвет (зелёный)
+$accent-color: #e74c3c;          // Акцентный цвет (красный)
+$dark-gray: #2c3e50;             // Тёмный серый
+$light-gray: #ecf0f1;            // Светлый серый
+$text-dark: #333;                // Тёмный текст
+$text-light: #666;               // Светлый текст
+$background: #f8f9fa;            // Фон страницы
+
+// Размеры и отступы
+$border-radius: 12px;            // Скругление углов
+$shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.1);
+$shadow-md: 0 4px 16px rgba(0, 0, 0, 0.15);
+$shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.2);
+
+// Размеры шрифтов
+$font-size-base: 16px;
+$font-size-lg: 20px;
+$font-size-xl: 28px;
+
+// Переходы
+$transition-fast: 0.2s ease;
+$transition-normal: 0.3s ease;
+
+
+// ============================================
+// МИКСИНЫ
+// ============================================
+
+// Миксин для кнопок
+@mixin button-base($bg-color, $text-color: white, $hover-darken: 10%) {
+    padding: 12px 24px;
+    background-color: $bg-color;
+    color: $text-color;
+    border: none;
+    border-radius: 8px;
+    font-size: $font-size-base;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all $transition-normal;
+    box-shadow: $shadow-sm;
+    
+    &:hover {
+        background-color: darken($bg-color, $hover-darken);
+        box-shadow: $shadow-md;
+        transform: translateY(-2px);
+    }
+    
+    &:active {
+        transform: translateY(0);
+        box-shadow: $shadow-sm;
+    }
+}
+
+// Миксин для гибкого контейнера
+@mixin flex-center($direction: row, $gap: 0) {
+    display: flex;
+    flex-direction: $direction;
+    align-items: center;
+    justify-content: center;
+    gap: $gap;
+}
+
+// Миксин для текста с многоточием
+@mixin text-truncate($lines: 1) {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: $lines;
+    -webkit-box-orient: vertical;
+}
+
+
+// ============================================
+// БАЗОВЫЕ СТИЛИ
+// ============================================
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: $background;
+    color: $text-dark;
+    line-height: 1.6;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 700;
+    color: $dark-gray;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+
+// ============================================
+// КОНТЕЙНЕР
+// ============================================
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 20px;
+    
+    h1 {
+        text-align: center;
+        font-size: $font-size-xl;
+        margin-bottom: 40px;
+        color: $dark-gray;
+    }
+}
+
+
+// ============================================
+// КАРТОЧКА ТОВАРА
+// ============================================
+
+.product-card {
+    background-color: white;
+    border-radius: $border-radius;
+    overflow: hidden;
+    box-shadow: $shadow-lg;
+    transition: all $transition-normal;
+    max-width: 500px;
+    margin: 0 auto;
+    
+    &:hover {
+        box-shadow: $shadow-lg;
+        transform: translateY(-5px);
+    }
+    
+    // Изображение товара
+    &__image {
+        width: 100%;
+        height: 300px;
+        overflow: hidden;
+        background-color: $light-gray;
+        
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform $transition-normal;
+        }
+        
+        &:hover img {
+            transform: scale(1.05);
+        }
+    }
+    
+    // Контент карточки
+    &__content {
+        padding: 24px;
+        background-color: white;
+    }
+    
+    // Название товара
+    &__title {
+        font-size: $font-size-lg;
+        color: $dark-gray;
+        margin-bottom: 12px;
+        line-height: 1.4;
+    }
+    
+    // Описание товара
+    &__description {
+        color: $text-light;
+        font-size: 14px;
+        margin-bottom: 20px;
+        line-height: 1.6;
+        @include text-truncate(3);
+    }
+    
+    // Спецификации товара
+    &__specs {
+        background-color: $light-gray;
+        border-radius: 8px;
+        padding: 16px;
+        margin-bottom: 20px;
+        
+        .spec-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 14px;
+            
+            &:last-child {
+                margin-bottom: 0;
+            }
+            
+            &__label {
+                color: $text-light;
+                font-weight: 600;
+            }
+            
+            &__value {
+                color: $dark-gray;
+                font-weight: 700;
+            }
+        }
+    }
+    
+    // Кнопки действия
+    &__actions {
+        @include flex-center(row, 12px);
+        width: 100%;
+        gap: 12px;
+        
+        .btn {
+            flex: 1;
+            
+            &--primary {
+                @include button-base($primary-color);
+            }
+            
+            &--secondary {
+                @include button-base($secondary-color, $hover-darken: 12%);
+                
+                &:hover {
+                    background-color: darken($secondary-color, 12%);
+                }
+            }
+        }
+    }
+}
+
+
+// ============================================
+// КНОПКИ
+// ============================================
+
+.btn {
+    @include button-base($primary-color);
+    
+    &--primary {
+        background-color: $primary-color;
+        
+        &:hover {
+            background-color: darken($primary-color, 10%);
+        }
+    }
+    
+    &--secondary {
+        background-color: $secondary-color;
+        
+        &:hover {
+            background-color: darken($secondary-color, 10%);
+        }
+    }
+    
+    &--accent {
+        background-color: $accent-color;
+        
+        &:hover {
+            background-color: darken($accent-color, 10%);
+        }
+    }
+}
+
+
+// ============================================
+// АДАПТИВНОСТЬ
+// ============================================
+
+@media (max-width: 768px) {
+    .container {
+        padding: 20px 15px;
+        
+        h1 {
+            font-size: 24px;
+            margin-bottom: 30px;
+        }
+    }
+    
+    .product-card {
+        max-width: 100%;
+        
+        &__content {
+            padding: 18px;
+        }
+        
+        &__title {
+            font-size: 18px;
+        }
+        
+        &__description {
+            font-size: 13px;
+        }
+    }
+}
+
+@media (max-width: 480px) {
+    .product-card {
+        &__image {
+            height: 250px;
+        }
+        
+        &__content {
+            padding: 16px;
+        }
+        
+        &__title {
+            font-size: 16px;
+        }
+        
+        &__actions {
+            flex-direction: column;
+            
+            .btn {
+                width: 100%;
+            }
+        }
+    }
+}
